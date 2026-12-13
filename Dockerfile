@@ -16,7 +16,7 @@
 # runs only its final stage under emulation.
 
 # --- 1. PHP dependencies --------------------------------------------------------------------------
-FROM --platform=$BUILDPLATFORM composer:2.11.2@sha256:5bcb28b8d0edc4091125f8218f9d088f998bdfc843f8fbb9a4beb4dcd8625684 AS vendor
+FROM --platform=$BUILDPLATFORM composer:2.11.2@sha256:cd3a90dc5624c59a2f9ddf80dad08569f06416db31de519024f249d63bca554b AS vendor
 WORKDIR /app
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction --no-progress
