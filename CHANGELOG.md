@@ -6,6 +6,24 @@ All notable changes to Tirelire are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-29
+
+Security release: update as soon as possible. No database migration.
+
+### Security
+
+- **Livewire 4.4.14** fixes a critical remote code execution through paginated components
+  ([GHSA-cj62-77f8-5j8p](https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p)),
+  present in the 1.0.0 image. In Tirelire, the only paginated component is the operations page,
+  which requires signing in.
+- **PHP dependencies** with published advisories are updated: Laravel 13.49.0, Symfony 8.1.15
+  components, Guzzle 8.9.1, Carbon 3.17.0, CommonMark 2.12.1, egulias/email-validator 4.0.7,
+  vlucas/phpdotenv 5.8.1 and nette/utils 4.1.7.
+
+### Upgrade notes
+
+- Reload the pages left open in a browser after the update.
+
 ## [1.0.0] - 2026-11-25
 
 First release. Tirelire was published as a source snapshot on 2026-11-15; this release adds a
@@ -56,5 +74,6 @@ published Docker image and the fix listed below.
 - English and French interface, English by default (`APP_LOCALE=fr`); currency symbol and number
   format configurable.
 
-[Unreleased]: https://github.com/HiteaFR/tirelire/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/HiteaFR/tirelire/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/HiteaFR/tirelire/releases/tag/v1.0.1
 [1.0.0]: https://github.com/HiteaFR/tirelire/releases/tag/v1.0.0
