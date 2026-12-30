@@ -6,6 +6,33 @@ All notable changes to Tirelire are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-30
+
+Security release for the Docker image. No database migration, no change in the application itself.
+
+### Security
+
+- **Docker image**: FrankenPHP 1.14.3 with PHP 8.4.29 (previously 1.13.5 with PHP 8.4.27). It brings
+  the security fixes published since then for
+  [FrankenPHP](https://github.com/php/frankenphp/releases/tag/v1.14.3) and
+  [PHP](https://www.php.net/ChangeLog-8.php#8.4.29), including two PHP vulnerabilities rated
+  critical in the handling of session files
+  ([GHSA-fm2m-fjf5-v3cp](https://github.com/php/php-src/security/advisories/GHSA-fm2m-fjf5-v3cp),
+  [GHSA-658j-r8rw-q6mx](https://github.com/php/php-src/security/advisories/GHSA-658j-r8rw-q6mx)).
+- **PHP upload progress is off** in the image (`session.upload_progress.enabled`). Tirelire does not
+  use it, and it let a request sent without signing in create PHP session files. The progress of a
+  CSV upload is measured by the browser and does not change.
+- **Development dependencies**: ws 8.23.4 and es-toolkit 1.53.2, for two published advisories
+  ([GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr),
+  [GHSA-mc5p-3gj7-h877](https://github.com/advisories/GHSA-mc5p-3gj7-h877)). Neither is in the Docker
+  image.
+
+### Upgrade notes
+
+- Docker: pull the new image and recreate the container; the data volume is kept as is.
+- Manual installation: update PHP to 8.4.29 or later with your system, and set
+  `session.upload_progress.enabled = Off` in your PHP configuration.
+
 ## [1.0.1] - 2026-12-29
 
 Security release: update as soon as possible. No database migration.
@@ -74,6 +101,7 @@ published Docker image and the fix listed below.
 - English and French interface, English by default (`APP_LOCALE=fr`); currency symbol and number
   format configurable.
 
-[Unreleased]: https://github.com/HiteaFR/tirelire/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/HiteaFR/tirelire/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/HiteaFR/tirelire/releases/tag/v1.0.2
 [1.0.1]: https://github.com/HiteaFR/tirelire/releases/tag/v1.0.1
 [1.0.0]: https://github.com/HiteaFR/tirelire/releases/tag/v1.0.0

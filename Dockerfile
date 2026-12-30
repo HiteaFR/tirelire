@@ -5,9 +5,9 @@
 #
 # Published image (each release): ghcr.io/hiteafr/tirelire, see compose.yaml and the README.
 #
-# Base images are pinned by exact version AND by digest of the multi-architecture index (read on
-# 2026-11-14 with `docker buildx imagetools inspect`). To change a version, change both together,
-# never the tag alone; Dependabot proposes the updates.
+# Base images are pinned by exact version AND by digest of the multi-architecture index (read with
+# `docker buildx imagetools inspect` on 2026-11-14, on 2026-12-29 for FrankenPHP). To change a
+# version, change both together, never the tag alone; Dependabot proposes the updates.
 #
 # Stages: PHP dependencies (composer, without dev packages); assets (npm ci, vite build); final
 # image. Lock files only, never composer update nor npm install. The build context is an allowlist
@@ -33,7 +33,7 @@ COPY --from=vendor /app ./
 RUN npm run build
 
 # --- 3. final image -------------------------------------------------------------------------------
-FROM dunglas/frankenphp:1.13.5-php8.4.27-bookworm@sha256:bd101be4e0f384dba7da85bfc8d13911998b4fee4ed42ec7959dc0e67619c161
+FROM dunglas/frankenphp:1.14.3-php8.4.29-bookworm@sha256:3cc79baefc7d57f3e715dd41751a0d2100858bc7e6b39e4474b6831caebaaaaf
 
 ENV SERVER_NAME=:8080 \
     APP_ENV=production \
