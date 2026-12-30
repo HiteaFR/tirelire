@@ -14,7 +14,7 @@
 services:
   app:
     build: .
-    image: ${TIRELIRE_IMAGE:-ghcr.io/hiteafr/tirelire:1.0.1}
+    image: ${TIRELIRE_IMAGE:-ghcr.io/hiteafr/tirelire:1.0.2}
     restart: unless-stopped
     ports:
       - "127.0.0.1:${TIRELIRE_PORT:-8080}:8080"

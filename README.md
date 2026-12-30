@@ -39,7 +39,7 @@ who manage the same money. Your data stays in a single SQLite file on your own s
 ### Docker (recommended)
 
 ```bash
-git clone --branch v1.0.1 https://github.com/HiteaFR/tirelire.git
+git clone --branch v1.0.2 https://github.com/HiteaFR/tirelire.git
 cd tirelire
 docker compose pull
 docker compose up -d
@@ -61,7 +61,7 @@ chose.
 - The image `ghcr.io/hiteafr/tirelire` is published for `linux/amd64` and `linux/arm64` with each
   [release](https://github.com/HiteaFR/tirelire/releases); `compose.yaml` pins the image of its
   version. Check where an image comes from with
-  `gh attestation verify oci://ghcr.io/hiteafr/tirelire:1.0.1 --repo HiteaFR/tirelire`.
+  `gh attestation verify oci://ghcr.io/hiteafr/tirelire:1.0.2 --repo HiteaFR/tirelire`.
 - To update: read the release notes, then `git fetch --tags && git checkout v<version>`,
   `docker compose pull && docker compose up -d`.
 - To build the image from source instead: `TIRELIRE_IMAGE=tirelire:local docker compose up -d --build`.
@@ -74,7 +74,7 @@ Requirements: PHP 8.4 with the `pdo_sqlite` extension, Composer, Node 22 (to bui
 web server (nginx with PHP-FPM, Caddy, FrankenPHP…) serving the `public/` directory.
 
 ```bash
-git clone --branch v1.0.1 https://github.com/HiteaFR/tirelire.git
+git clone --branch v1.0.2 https://github.com/HiteaFR/tirelire.git
 cd tirelire
 composer install --no-dev --optimize-autoloader
 npm ci && npm run build
